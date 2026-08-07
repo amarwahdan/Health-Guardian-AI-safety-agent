@@ -1,5 +1,5 @@
 
-![Health Guardian Cover](Write-up_Img/Cover.png)
+![Health Guardian Cover](src/Write-up_Img/Cover.png)
 > An AI safety agent that verifies before it acts built on Gemma 4's native reasoning, multimodal perception, and function calling
 
 ## Overview
@@ -29,13 +29,13 @@ Given a symptom description, an optional photo of a medication label, and an opt
 3. **Verify** — it calls one or more of four tools: a drug interaction checker, a red-flag symptom checker, a facility locator, and a medication reference lookup.
 4. **Act** — it returns a structured triage level, the evidence behind it, and a full audit trail, reviewed by a deterministic Safety Gate before anyone sees it.
 
-![System Architecture](Write-up_Img/Health-Guargian_Arch.png)
+![System Architecture](src/Write-up_Img/Health-Guargian_Arch.png)
 
 ## Key Technical Contributions
 ### 1. Native function calling, hardened against real-world variation
 Gemma 4 does not always request tools in one fixed syntax. Across real runs, it was observed to use multiple formats, including native tool-call tags and different JSON structures. To make the pipeline reliable, the system was designed to recognize multiple tool-call patterns and recover from them robustly.
 
-![Tool-call Format Handling](Write-up_Img/Tool-Calls-fixed.png)
+![Tool-call Format Handling](src/Write-up_Img/Tool-Calls-fixed.png)
 
 ### 2. A Safety Gate outside the model
 Gemma proposes a triage level, but a deterministic safety function can only escalate it, never downgrade it, based on what the tools actually verified. This prevents overconfident or under-verified outputs from reaching the user.
@@ -53,31 +53,31 @@ The following examples show real-style outputs produced by the agent in response
 
 > Q1. **"My father has severe chest pain and is sweating, we're in Nasr City, what should we do?"** 
 
-![Emergency Response](Agent_Results/Emergency.png)
+![Emergency Response](src/Agent_Results/Emergency.png)
 
 ### Emergency Case 2
 
 > Q2. **"My grandmother suddenly can't move her right arm and her words are slurred, what should we do?"**
 
-![Emergency Response 2](Agent_Results/Emergency2.png)
+![Emergency Response 2](src/Agent_Results/Emergency2.png)
 
 ### Routine Case
 
 > Q3. **Is it safe to take Metformin with turmeric supplements**  
 
-![Routine Response](Agent_Results/Routine.png)
+![Routine Response](src/Agent_Results/Routine.png)
 
 ### Routine Case 2
 
 > Q4. **"My daughter has a fever, can I give her this medicine? I'm not sure what it's for."** *(with Complex read photo, we can see img in my Repo)*
 
-![Routine Response 2](Agent_Results/Routine2.png)
+![Routine Response 2](src/Agent_Results/Routine2.png)
 
 ### Self-care Case
 
 > Q4. **"I stayed up all night studying and now I have a mild headache and feel tired, should I worry?"**  
 
-![Self-care Response](Agent_Results/Self-care.png)
+![Self-care Response](src/Agent_Results/Self-care.png)
 
 > Note: Every answer shown is the actual, reproducible output of the notebook not a curated response.
 
