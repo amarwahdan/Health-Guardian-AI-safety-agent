@@ -1,2 +1,114 @@
-# Health-Guardian-AI-safety-agent
-# 🩺 Health Guardian 
+
+![Health Guardian Cover](Write-up_Img/Cover.png)
+> An AI safety agent that verifies before it acts built on Gemma 4's native reasoning, multimodal perception, and function calling
+
+## Overview
+Health Guardian is an AI safety agent developed for the # Build with Gemma: TFUG Prayagraj [AI Prayagraj] competition. It addresses a real and urgent problem in healthcare: in areas with limited medical access, people often have to make important health decisions on their own. A patient managing a chronic condition may take several medications and then develop a new symptom. In that moment, the question becomes critical: is it safe to take an over-the-counter painkiller, is this a routine side effect, or is it a dangerous sign that requires urgent help?
+
+## The Core Problem
+This is not just a technical challenge; it is a social and healthcare problem. In underserved communities, rural areas, and low-resource settings, many people do not have immediate access to a pharmacist, doctor, or reliable medical guidance. A simple web search may give advice that is either too cautious or too risky. In such situations, wrong decisions can lead to serious harm:
+
+- Missing a genuine emergency
+- Overloading emergency services for a minor issue
+- Taking unsafe medication combinations
+- Misunderstanding medical instructions or medication labels
+
+Health Guardian was created to help people make safer decisions in these moments. It is designed to be a trustworthy first layer of support, users, where high-quality medical guidance is often harder to find.
+
+Health Guardian is not a chatbot that answers confidently from memory. It follows a strict safety discipline:
+
+**See → Reason → Verify → Act**
+
+Gemma 4 perceives the situation, reasons about what needs checking, verifies every claim against real tools before committing to an answer, and only then acts with a deterministic safety layer that controls the final urgency decision.
+
+## What We Built
+Given a symptom description, an optional photo of a medication label, and an optional location, Health Guardian can:
+
+1. **Perceive** — if a photo is provided, Gemma 4 extracts only what is visibly legible, such as medication name, dosage, or warnings.
+2. **Reason** — using Gemma 4's native thinking mode, it decides what needs verification.
+3. **Verify** — it calls one or more of four tools: a drug interaction checker, a red-flag symptom checker, a facility locator, and a medication reference lookup.
+4. **Act** — it returns a structured triage level, the evidence behind it, and a full audit trail, reviewed by a deterministic Safety Gate before anyone sees it.
+
+![System Architecture](Write-up_Img/Health-Guargian_Arch.png)
+
+## Key Technical Contributions
+### 1. Native function calling, hardened against real-world variation
+Gemma 4 does not always request tools in one fixed syntax. Across real runs, it was observed to use multiple formats, including native tool-call tags and different JSON structures. To make the pipeline reliable, the system was designed to recognize multiple tool-call patterns and recover from them robustly.
+
+![Tool-call Format Handling](Write-up_Img/Tool-Calls-fixed.png)
+
+### 2. A Safety Gate outside the model
+Gemma proposes a triage level, but a deterministic safety function can only escalate it, never downgrade it, based on what the tools actually verified. This prevents overconfident or under-verified outputs from reaching the user.
+
+### 3. Defense against unverified claims
+The system was designed to avoid hallucinated or fabricated responses. It checks whether a tool was actually called and whether its result was verified, rather than trusting empty or weak-looking outputs from the model.
+
+### 4. Two-stage multimodal perception
+Rather than asking Gemma to diagnose a photo directly, the image pipeline separates perception from reasoning. The model first extracts visible information from the image, and only then decides what needs to be verified.
+
+## Agent Responses
+The following examples show real-style outputs produced by the agent in response to different scenarios:
+
+### Emergency Case
+
+> Q1. **"My father has severe chest pain and is sweating, we're in Nasr City, what should we do?"** 
+
+![Emergency Response](Agent_Results/Emergency.png)
+
+### Emergency Case 2
+
+> Q2. **"My grandmother suddenly can't move her right arm and her words are slurred, what should we do?"**
+
+![Emergency Response 2](Agent_Results/Emergency2.png)
+
+### Routine Case
+
+> Q3. **Is it safe to take Metformin with turmeric supplements**  
+
+![Routine Response](Agent_Results/Routine.png)
+
+### Routine Case 2
+
+> Q4. **"My daughter has a fever, can I give her this medicine? I'm not sure what it's for."** *(with Complex read photo, we can see img in my Repo)*
+
+![Routine Response 2](Agent_Results/Routine2.png)
+
+### Self-care Case
+
+> Q4. **"I stayed up all night studying and now I have a mild headache and feel tired, should I worry?"**  
+
+![Self-care Response](Agent_Results/Self-care.png)
+
+> Note: Every answer shown is the actual, reproducible output of the notebook not a curated response.
+
+
+## Why This Matters
+Medication errors and missed emergency symptoms are preventable sources of harm, especially for people without immediate access to a pharmacist or doctor. Health Guardian does not replace a clinician, but it can provide a fast, evidence-based first read: something to watch, or something to act on now.
+
+## Testing and Validation
+The project was tested through both automated regression tests and end-to-end runs of the full pipeline. The validation covered:
+
+- Text-only triage scenarios
+- Image-based evidence extraction
+- Drug interaction checks
+- Red-flag symptom reasoning
+- Facility lookup behavior
+- Safety Gate escalation logic
+
+## Impact
+Health Guardian is designed to sit at the moment between “I’m not sure” and “I should call someone.” It aims to improve safety, reduce avoidable harm, and support more responsible AI-assisted decision-making in urgent healthcare contexts.
+
+## Limitations
+The current reference datasets for drug interactions, red-flag symptoms, and facilities are small and illustrative rather than clinically exhaustive. The architecture is built to expand them over time, but the present version is not a substitute for professional medical advice.
+
+## Future Directions
+Possible next steps include:
+
+- Replacing the demo facility directory with a real geolocation API
+- Expanding medication and interaction datasets using licensed clinical sources
+- Adding a human-review loop for ambiguous or high-risk edge cases
+- Improving multimodal robustness for diverse medication labels and image conditions
+
+## Project Status
+This project is a functional prototype focused on trustworthy AI, safety-first reasoning, and evidence-based triage in a high-stakes domain.
+
