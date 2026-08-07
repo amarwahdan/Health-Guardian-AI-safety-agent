@@ -75,7 +75,7 @@ The following examples show real-style outputs produced by the agent in response
 
 ### Self-care Case
 
-> Q4. **"I stayed up all night studying and now I have a mild headache and feel tired, should I worry?"**  
+> Q5. **"I stayed up all night studying and now I have a mild headache and feel tired, should I worry?"**  
 
 ![Self-care Response](src/Agent_Results/Self-care.png)
 
