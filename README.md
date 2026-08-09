@@ -24,10 +24,10 @@ Gemma 4 perceives the situation, reasons about what needs checking, verifies eve
 ## What We Built
 Given a symptom description, an optional photo of a medication label, and an optional location, Health Guardian can:
 
-1. **Perceive** — if a photo is provided, Gemma 4 extracts only what is visibly legible, such as medication name, dosage, or warnings.
-2. **Reason** — using Gemma 4's native thinking mode, it decides what needs verification.
-3. **Verify** — it calls one or more of four tools: a drug interaction checker, a red-flag symptom checker, a facility locator, and a medication reference lookup.
-4. **Act** — it returns a structured triage level, the evidence behind it, and a full audit trail, reviewed by a deterministic Safety Gate before anyone sees it.
+1. **Perceive** —> if a photo is provided, Gemma 4 extracts only what is visibly legible, such as medication name, dosage, or warnings.
+2. **Reason** —> using Gemma 4's native thinking mode, it decides what needs verification.
+3. **Verify** —> it calls one or more of four tools: a drug interaction checker, a red-flag symptom checker, a facility locator, and a medication reference lookup.
+4. **Act** —> it returns a structured triage level, the evidence behind it, and a full audit trail, reviewed by a deterministic Safety Gate before anyone sees it.
 
 ![System Architecture](src/Write-up_Img/Health-Guargian_Arch.png)
 
@@ -96,7 +96,14 @@ The project was tested through both automated regression tests and end-to-end ru
 - Safety Gate escalation logic
 
 ## Impact
-Health Guardian is designed to sit at the moment between “I’m not sure” and “I should call someone.” It aims to improve safety, reduce avoidable harm, and support more responsible AI-assisted decision-making in urgent healthcare contexts.
+
+![World-Health](src/Write-up_Img/World-Health.png)
+
+According to the 2025 UHC Global Monitoring Report (WHO/World Bank), 4.6 billion people worldwide still lack access to essential health services, and 2.1 billion face financial hardship paying for care — 1.6 billion of them pushed into or deeper into poverty by health costs alone. Medication errors alone cause at least one preventable death every day in the US, with low- and middle-income countries losing roughly twice as many healthy years of life to the same kinds of failures.
+
+Health Guardian is built directly against that gap. It needs no clinic visit and no pharmacist on call — a photo of a medication label, a plain-language symptom description, and an optional location are enough. The drug-interaction and medication-lookup tools target the single most common failure behind preventable medication harm: giving or combining something without knowing what it actually does. The red-flag checker and Safety Gate target the other failure: mistaking an emergency for something routine, or the reverse.
+
+Health Guardian does not replace a clinician (every response carries that disclaimer explicitly), but it gives a fast, evidence-backed first read exactly where the gap the WHO describes is widest.
 
 ## Limitations
 The current reference datasets for drug interactions, red-flag symptoms, and facilities are small and illustrative rather than clinically exhaustive. The architecture is built to expand them over time, but the present version is not a substitute for professional medical advice.
