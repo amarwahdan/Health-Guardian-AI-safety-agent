@@ -1,9 +1,9 @@
 
 ![Health Guardian Cover](src/Write-up_Img/Cover.png)
-> An AI safety agent that verifies before it acts built on Gemma 4's native reasoning, multimodal perception, and function calling
+> An AI safety agent that verifies before it acts — built on Gemma 4's native reasoning, multimodal perception, and function calling
 
 ## Overview
-Health Guardian is an AI safety agent developed for the # Build with Gemma: TFUG Prayagraj [AI Prayagraj] competition. It addresses a real and urgent problem in healthcare: in areas with limited medical access, people often have to make important health decisions on their own. A patient managing a chronic condition may take several medications and then develop a new symptom. In that moment, the question becomes critical: is it safe to take an over-the-counter painkiller, is this a routine side effect, or is it a dangerous sign that requires urgent help?
+Health Guardian is an AI safety agent developed for the Build with Gemma: TFUG Prayagraj [AI Prayagraj] competition. It addresses a real and urgent problem in healthcare: in areas with limited medical access, people often have to make important health decisions on their own. A patient managing a chronic condition may take several medications and then develop a new symptom. In that moment, the question becomes critical: is it safe to take an over-the-counter painkiller, is this a routine side effect, or is it a dangerous sign that requires urgent help?
 
 ## The Core Problem
 This is not just a technical challenge; it is a social and healthcare problem. In underserved communities, rural areas, and low-resource settings, many people do not have immediate access to a pharmacist, doctor, or reliable medical guidance. A simple web search may give advice that is either too cautious or too risky. In such situations, wrong decisions can lead to serious harm:
@@ -13,13 +13,13 @@ This is not just a technical challenge; it is a social and healthcare problem. I
 - Taking unsafe medication combinations
 - Misunderstanding medical instructions or medication labels
 
-Health Guardian was created to help people make safer decisions in these moments. It is designed to be a trustworthy first layer of support, users, where high-quality medical guidance is often harder to find.
+Health Guardian was created to help people make safer decisions in these moments. It is designed to be a trustworthy first layer of support for users in places where high-quality medical guidance is often harder to find.
 
 Health Guardian is not a chatbot that answers confidently from memory. It follows a strict safety discipline:
 
 **See → Reason → Verify → Act**
 
-Gemma 4 perceives the situation, reasons about what needs checking, verifies every claim against real tools before committing to an answer, and only then acts with a deterministic safety layer that controls the final urgency decision.
+Gemma 4 perceives the situation, reasons about what needs checking, verifies every claim against real tools before committing to an answer, and only then acts — with a deterministic safety layer that controls the final urgency decision.
 
 ## What We Built
 Given a symptom description, an optional photo of a medication label, and an optional location, Health Guardian can:
@@ -69,7 +69,7 @@ The following examples show real-style outputs produced by the agent in response
 
 ### Routine Case 2
 
-> Q4. **"My daughter has a fever, can I give her this medicine? I'm not sure what it's for."** *(with Complex read photo, we can see img in my Repo)*
+> Q4. **"My daughter has a fever, can I give her this medicine? I'm not sure what it's for."** *(with Complex read photo, we can see photo in my Repo)*
 
 ![Routine Response 2](src/Agent_Results/Routine2.png)
 
@@ -79,7 +79,7 @@ The following examples show real-style outputs produced by the agent in response
 
 ![Self-care Response](src/Agent_Results/Self-care.png)
 
-> Note: Every answer shown is the actual, reproducible output of the notebook not a curated response.
+> Note: Every answer shown is the actual, reproducible output of the notebook — not a curated response.
 
 
 ## Why This Matters
