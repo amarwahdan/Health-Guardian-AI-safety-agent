@@ -105,6 +105,38 @@ Health Guardian is built directly against that gap. It needs no clinic visit and
 
 Health Guardian does not replace a clinician (every response carries that disclaimer explicitly), but it gives a fast, evidence-backed first read exactly where the gap the WHO describes is widest.
 
+## 🚀 Quick Start
+
+### Requirements
+- A Kaggle account, with the Gemma 4 model license accepted (see Option 1, step 2)
+- A GPU runtime — the model loads in `bfloat16`, so CPU-only will not run at a usable speed
+- ~5–10 minutes for install + model load before the first cell output appears
+
+### Option 1: Run on Kaggle (recommended — this is the exact environment every result in the Write-up was produced in)
+1. Open the notebook: `src/health-guardian-ai-safety-agent.ipynb` (or the public Kaggle link in the Write-up)
+2. In the right-side panel, click **Add Input** → search **Gemma 4** → attach the Transformers variant (`google/gemma-4`, `gemma-4-e4b-it`)
+3. Set **Settings → Accelerator → GPU** (T4 x2 or P100)
+4. Run **File → Save & Run All**
+   - The "options 2 (I Recommended)" cell auto-detects the attached model under `/kaggle/input` — no path editing needed
+   - The Gradio demo cell (last cell) is commented out on purpose, so the notebook can finish a full run without a live server blocking it. To try the interactive UI yourself: open that cell, remove the `#` marks, and run it — a public `https://...gradio.live` link will be printed below it
+
+### Option 2: Google Colab / Local
+1. Get a `kaggle.json` API token from your Kaggle account settings and place it at `~/.kaggle/kaggle.json` (or set the `KAGGLE_USERNAME` / `KAGGLE_KEY` environment variables) — needed to download the gated Gemma 4 weights outside Kaggle's own notebook environment
+2. Install dependencies:
+```bash
+   pip install -q pydantic gradio kagglehub
+   pip install -q git+https://github.com/huggingface/transformers.git
+```
+   (Gemma 4 support requires the latest `transformers` built from source — not yet on the stable PyPI release at the time of writing)
+3. In the notebook, use the **"options 1"** cell instead of "options 2" (uncomment it, comment out "options 2") — it downloads the model directly via `kagglehub.model_download(...)` instead of relying on Kaggle's `/kaggle/input` mount
+4. A CUDA-capable GPU is required
+5. Run all cells top to bottom, in order
+
+### Reproducibility notes
+- Every output currently saved in the notebook was produced with **Option 1 (Kaggle)**, running top to bottom in a single pass
+- Gemma 4's sampling is stochastic, so exact wording will vary slightly between runs — triage levels and tool-call behavior stay stable (see *Limitations*)
+- The 15 regression tests use a mocked `generate()` function and need **no GPU or loaded model** — they can be run standalone to verify the parsing and Safety-Gate logic
+
 ## Limitations
 The current reference datasets for drug interactions, red-flag symptoms, and facilities are small and illustrative rather than clinically exhaustive. The architecture is built to expand them over time, but the present version is not a substitute for professional medical advice.
 
