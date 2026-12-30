@@ -1,6 +1,6 @@
 
-![Health Guardian Cover](src/Write-up_Img/Cover.png)
-> An AI safety agent that verifies before it acts — built on Gemma 4's native reasoning, multimodal perception, and function calling
+![Health Guardian Cover](src/Write-up_Img/Cover.png) 
+> ⚡ **Want to use this without a GPU?** Health Guardian is now live as a plug-and-play **AI Agent Skill (`v1.2.0`)** for Claude Code, Codex CLI, Cursor, Gemini CLI & 27+ agents → **[Get it on Agensi.io](https://www.agensi.io/skills/health-guardian-safety-agent)**
 
 ## Overview
 Health Guardian is an AI safety agent developed for the Build with Gemma: TFUG Prayagraj [AI Prayagraj] competition. It addresses a real and urgent problem in healthcare: in areas with limited medical access, people often have to make important health decisions on their own. A patient managing a chronic condition may take several medications and then develop a new symptom. In that moment, the question becomes critical: is it safe to take an over-the-counter painkiller, is this a routine side effect, or is it a dangerous sign that requires urgent help?
@@ -151,3 +151,37 @@ Possible next steps include:
 ## Project Status
 This project is a functional prototype focused on trustworthy AI, safety-first reasoning, and evidence-based triage in a high-stakes domain.
 
+---
+
+## ⚡ Use Health Guardian Directly Inside Your AI Agent (No GPU Required)
+
+> **Skip the Kaggle setup, GPU runtime, and model downloads.** Health Guardian is now available as a ready-to-run **`SKILL.md` agent skill** on **Agensi** — plug it straight into **Claude Code, Codex CLI, Cursor, Gemini CLI, VS Code Copilot**, and 27+ compatible agents.
+
+<p align="center">
+  <a href="https://www.agensi.io/skills/health-guardian-safety-agent">
+    <img src="https://img.shields.io/badge/Get_the_Skill_on_Agensi-v1.2.0-10B981?style=for-the-badge&logo=shield&logoColor=white" alt="Get Health Guardian Safety Agent on Agensi" />
+  </a>
+  <img src="https://img.shields.io/badge/No_GPU-Zero_API_Keys-1D4ED8?style=for-the-badge" alt="No GPU, Zero API Keys" />
+  <img src="https://img.shields.io/badge/Safety_Gate-Deterministic-B45309?style=for-the-badge" alt="Deterministic Safety Gate" />
+</p>
+
+### What's upgraded in the Agent Skill (`v1.2.0`)?
+
+| Feature | Research Notebook (This Repo) | Agensi Agent Skill (`v1.2.0`) |
+| --- | --- | --- |
+| **Setup & Hardware** | Kaggle + CUDA GPU + Gemma 4 weights | **Zero GPU, zero API keys, instant use** |
+| **Drug-Interaction Pairs** | 15 curated pairs | **30 pairs** (expanded with FDA / NIH / NHS / MedlinePlus guidance) |
+| **Red-Flag Patterns** | 8 keyword patterns | **16 patterns** with **natural-language regex matching** |
+| **Reference Medications** | 13 medications | **31/31 matched entries** + **24 global brand/generic aliases** (`Coumadin`, `Advil`, `Tylenol`, `Panadol`, `Brufen`, `Bactrim`, etc.) |
+| **Facility Guidance** | 4 Cairo demo entries | **Global-ready** (no hard-coded demo clinics; directs urgent cases to local emergency services) |
+| **Safety Gate & Audit** | Deterministic escalation + schema check | **Hardened one-way Safety Gate**, case-safe severity normalization, fail-safe JSON error handling |
+
+### Who is this for?
+- **Developers & teams** who want a verified, non-downgradeable health-safety triage layer inside their AI coding or chat agent in seconds.
+- **Global users** who need reliable medication interaction screening, two-stage label photo reading, and structured triage cards without running a local LLM.
+
+<p align="center">
+  👉 <strong><a href="https://www.agensi.io/skills/health-guardian-safety-agent">Install Health Guardian Safety Agent on Agensi.io →</a></strong>
+</p>
+
+<sub>*Preliminary safety assessment only — not a substitute for professional medical advice, diagnosis, or emergency care.*</sub>
